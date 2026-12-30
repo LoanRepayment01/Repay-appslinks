@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UPI Payment Details</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#303039;font-family:Arial,Helvetica,sans-serif}
+.timerbar{height:49px;background:#6821a5;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 19px;font-size:16px}
+.timerleft{display:flex;align-items:center;gap:12px}
+.lang{border:1px solid #c9a9e2;border-radius:20px;padding:4px 13px}
+.amount{height:80px;display:flex;align-items:center;justify-content:center;color:#64209c;font-size:32px;font-weight:700}
+main{padding:0 12px 24px;max-width:590px;margin:auto}
+.panel{border:1px solid #eee;border-radius:16px;overflow:hidden;margin:0 0 12px;background:#fff}
+.panelhead{height:51px;background:#f1eafd;display:flex;align-items:center;padding:0 19px;gap:13px;font-size:18px;font-weight:700}
+.symbol{color:#76509a;font-size:20px}
+.qr-area{height:230px;display:flex;align-items:center;justify-content:center;padding:14px}
+.qr-display{display:flex;flex-direction:column;align-items:center;gap:7px}
+.qr-image{width:190px;height:190px;object-fit:contain;image-rendering:pixelated}
+.qr-caption{font-size:12px;color:#766c7d}
+.paytm-logo{font-size:21px;font-weight:900;letter-spacing:-1.3px;padding:4px 6px;border-radius:5px;background:#f4fbff}
+.paytm-logo .p{color:#173c77}.paytm-logo .t{color:#00a4d6}
+.app-row{display:flex;gap:14px;padding:12px 18px 20px}
+.app{height:76px;flex:1;border:1px solid #d9d9df;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px}
+.paytm-logo{font-size:20px;font-weight:800;letter-spacing:-1.2px}
+.paytm-logo .p{color:#173c77}.paytm-logo .t{color:#00a4d6}
+.phonepe-logo{height:48px;width:48px;border-radius:50%;background:#6520a0;color:white;display:flex;align-items:center;justify-content:center;font-size:31px;font-weight:700}
+.manual{padding:13px 18px 17px}
+.label{font-size:16px;color:#666;margin:0 0 8px}
+.upirow{height:60px;border:1px solid #eee;border-radius:10px;display:flex;align-items:center;padding:6px 8px 6px 17px;gap:8px;box-shadow:0 1px 5px #00000008}
+.upi{font-size:16px;overflow-wrap:anywhere;flex:1}
+.copy{height:48px;padding:0 17px;border:0;border-radius:7px;background:#6821a5;color:white;font-size:14px}
+.hint{font-size:14px;color:#b18d58;margin-top:8px}
+.utrbox{padding:13px 18px 14px}
+.inputwrap{height:68px;border:1px solid #eee;border-radius:10px;display:flex;align-items:center;padding:0 16px;gap:12px}
+.star{color:#b43a52;font-weight:bold}
+input{border:0;outline:0;min-width:0;flex:1;font-size:16px}
+.submit{width:100%;height:66px;border:0;border-radius:36px;background:#6821a5;color:white;font-size:18px;margin-top:12px}
+.note{font-size:12px;color:#777;text-align:center;line-height:1.5;padding:4px 10px 0}
+.modalbg{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center;padding:20px}
+.modal{background:white;border-radius:16px;padding:24px;width:100%;max-width:350px;text-align:center}
+.modal button{background:#6821a5;color:#fff;border:0;border-radius:8px;padding:11px 24px}
+</style>
+</head>
+<body>
+<div class="timerbar"><div class="timerleft"><span>◷</span><strong id="timer">10 : 00</strong></div><span class="lang">EN</span></div>
+<div class="amount">₹ 8,500.00</div>
+<main>
+<section class="panel">
+ <div class="panelhead"><span class="symbol">▣</span>Scan QR Code to Pay</div>
+ <div class="qr-area"><div class="qr-display"><img class="qr-image" src="data:image/png;base64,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" alt="UPI payment QR code for ₹8,500 to sagarsharma325@naviaxis"><div class="qr-caption">Scan with a UPI app</div></div></div>
+</section>
+<section class="panel">
+ <div class="panelhead"><span class="symbol">▦</span>Pay via UPI App</div>
+ <div class="app-row">
+  <div class="app"><span class="paytm-logo"><span class="p">pay</span><span class="t">tm</span></span><span>Paytm</span></div>
+  <div class="app"><span class="phonepe-logo">पे</span><span>PhonePe</span></div>
+ </div>
+</section>
+<section class="panel">
+ <div class="panelhead"><span class="symbol">✎</span>Manual Transfer</div>
+ <div class="manual">
+  <div class="label">UPI ID</div>
+  <div class="upirow"><div class="upi" id="upi">sagarsharma325@naviaxis</div><button class="copy" onclick="copyUpi()">COPY</button></div>
+  <div class="hint">Verify the recipient name in your UPI app before paying.</div>
+ </div>
+</section>
+<section class="panel">
+ <div class="utrbox">
+  <div class="label">12-digit UTR</div>
+  <div class="inputwrap"><span class="star">*</span><strong>UTR</strong><input id="utr" inputmode="numeric" maxlength="12" placeholder="Enter 12-digit UTR"></div>
+  <div class="hint">Complete payment first, then enter UTR here.</div>
+  <button class="submit" onclick="submitUtr()">Submit UTR</button>
+ </div>
+</section>
+<div class="note">The QR code opens a UPI payment request for ₹8,500 to the UPI ID shown. Verify the recipient name and amount in your UPI app before authorizing payment. This page does not receive or verify payment or UTR details.</div>
+</main>
+<div class="modalbg" id="modal" role="dialog" aria-modal="true">
+ <div class="modal"><h2>UTR Entered</h2><p>Your UTR has been entered on this page. Payment remains unverified. Check your bank or UPI app for confirmation.</p><button onclick="closeModal()">OK</button></div>
+</div>
+<script>
+let seconds=600;
+const timer=document.getElementById('timer');
+function tick(){
+ const m=Math.floor(seconds/60),s=seconds%60;
+ timer.textContent=String(m).padStart(2,'0')+' : '+String(s).padStart(2,'0');
+ if(seconds>0){seconds--;setTimeout(tick,1000);}
+}
+tick();
+function copyUpi(){
+ const value=document.getElementById('upi').textContent.trim();
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(value).then(()=>alert('UPI ID copied')).catch(()=>alert(value));
+ else alert('UPI ID: '+value);
+}
+function submitUtr(){
+ const el=document.getElementById('utr');
+ if(!/^\\d{12}$/.test(el.value.trim())){alert('Enter a valid 12-digit UTR.');el.focus();return;}
+ document.getElementById('modal').style.display='flex';
+}
+function closeModal(){document.getElementById('modal').style.display='none';}
+</script>
+</body>
+</html>
